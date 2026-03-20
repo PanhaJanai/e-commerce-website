@@ -46,3 +46,21 @@ body {
 .swiper-v {
   background: #000;
 }
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+html, body {
+  overflow: hidden;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* If you want to keep scrolling functional but hide the bar visually */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
