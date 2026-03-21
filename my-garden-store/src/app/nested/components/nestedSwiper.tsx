@@ -9,14 +9,19 @@ const NestedSwiper = () => {
       <Swiper
         className="mySwiper2 swiper-v"
         direction={'vertical'}
+        parallax={true}
         loop={true}
-        spaceBetween={50}
+        spaceBetween={10}
         pagination={{
           clickable: true,
         }}
         modules={[Pagination, Mousewheel]}
-        mousewheel={true}
-        // style={{ height: '100%', width: '100%' }}
+        mousewheel={{
+          thresholdTime: 500,  // Minimum time between slide triggers
+          thresholdDelta: 20,  // Minimum "strength" of scroll required to trigger
+          forceToAxis: true,
+        }}
+        speed={800}
       >
         <SwiperSlide>Vertical Slide 1</SwiperSlide>
         <SwiperSlide>Vertical Slide 2</SwiperSlide>

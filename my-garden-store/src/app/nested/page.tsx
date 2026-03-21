@@ -2,7 +2,7 @@
 "use client";
 import type { Swiper as SwiperType } from 'swiper';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import Navbar from '../components/NavigationBar';
+import Navbar from '../components/NavigationBarNested';
 import { useEffect, useRef, useState } from 'react';
 
 // Import Swiper styles
@@ -18,18 +18,26 @@ import ProductCard from './components/ProductCard';
 
 export default function App() {
   const categories = ["Women", "Men", "Kids", "Baby"];
+
+  const clothes = [
+    { name: "Lawn Mower 001", description: "This premium product features a sleek design and high-quality materials, perfect for your modern lifestyle.", image: '400S.png' },
+    { name: "Lawn Mower 002", description: "This premium product features a sleek design and high-quality materials, perfect for your modern lifestyle.", image: '400S.png' },
+    { name: "Lawn Mower 003", description: "This premium product features a sleek design and high-quality materials, perfect for your modern lifestyle.", image: '400S.png' },
+    { name: "Lawn Mower 004", description: "This premium product features a sleek design and high-quality materials, perfect for your modern lifestyle.", image: '400S.png' }
+  ];
+
   const [activeCategory, setActiveCategory] = useState("Women");
-  // activeCategory is updated when a new category is clicked
 
   const swiperRef = useRef<SwiperType | null>(null);
-
-  const handleNext = () => {
+  useEffect(() => {
     if (swiperRef.current) {
-      swiperRef.current.slideTo(categories.indexOf(activeCategory), 800);
+      // We find the index of the category and tell Swiper to move there
+      const index = categories.indexOf(activeCategory);
+      if (index !== -1) {
+        swiperRef.current.slideTo(index, 800);
+      }
     }
-  };
-
-  handleNext();
+  }, [activeCategory, categories]); // This only runs when these values change
 
   return (
     <>
@@ -45,8 +53,6 @@ export default function App() {
         modules={[Pagination]}
         onSlideChange={(swiper) => {
           const currentIndex = swiper.activeIndex;
-    
-          // Wrap the state update to prevent the "render while rendering" error
           setTimeout(() => {
             setActiveCategory(categories[currentIndex]);
           }, 0);
@@ -68,17 +74,35 @@ export default function App() {
               clickable: true,
             }}
             modules={[Pagination, Mousewheel]}
-            mousewheel={true}
+            mousewheel={{
+              thresholdTime: 500,  // Minimum time between slide triggers
+              thresholdDelta: 20,  // Minimum "strength" of scroll required to trigger
+              forceToAxis: true,
+            }}
             speed={800}
             
           >
-            <SwiperSlide>
-              <ProductCard image='400S.png' name='Lawn Mover' description='This premium product features a sleek design and high-quality materials, perfect for your modern lifestyle.'/>
+            {/* <SwiperSlide>
+              <ProductCard image='400S.png' name='Lawn Mover 001' description='This premium product features a sleek design and high-quality materials, perfect for your modern lifestyle.'/>
             </SwiperSlide>
-            <SwiperSlide>Vertical Slide 2</SwiperSlide>
-            <SwiperSlide>Vertical Slide 3</SwiperSlide>
-            <SwiperSlide>Vertical Slide 4</SwiperSlide>
-            <SwiperSlide>Vertical Slide 5</SwiperSlide>
+            <SwiperSlide>
+              <ProductCard image='400S.png' name='Lawn Mover 002' description='This premium product features a sleek design and high-quality materials, perfect for your modern lifestyle.'/>
+            </SwiperSlide>
+            <SwiperSlide>
+              <ProductCard image='400S.png' name='Lawn Mover 003' description='This premium product features a sleek design and high-quality materials, perfect for your modern lifestyle.'/>
+            </SwiperSlide>
+            <SwiperSlide>
+              <ProductCard image='400S.png' name='Lawn Mover 004' description='This premium product features a sleek design and high-quality materials, perfect for your modern lifestyle.'/>
+            </SwiperSlide> */}
+            {clothes.map((item, idx) => (
+              <SwiperSlide key={idx}>
+                <ProductCard 
+                  image={item.image} 
+                  name={item.name} 
+                  description={item.description} 
+                />
+              </SwiperSlide>
+            ))}
           </Swiper>
         </SwiperSlide>
         <SwiperSlide>
